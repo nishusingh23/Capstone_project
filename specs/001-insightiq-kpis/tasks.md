@@ -21,7 +21,7 @@
 **Purpose**: Core infrastructure required before any user story.
 
 - [X] T006 Write fake LLM, database and response fixtures in `backend/tests/conftest.py` covering FR-016.
-- [ ] T007 Implement validated settings and provider-free startup behavior in `backend/app/config.py` covering FR-014 and FR-015.
+- [X] T007 Implement validated settings and provider-free startup behavior in `backend/app/config.py` covering FR-014 and FR-015.
 - [ ] T008 [P] Implement structured error codes and request-ID middleware in `backend/app/errors.py` and `backend/app/logging.py` covering FR-011.
 - [ ] T009 [P] Implement the `LLMClient` protocol and GitHub Models provider in `backend/app/llm.py` and `backend/app/providers/github_models.py` covering FR-002 and FR-003.
 - [ ] T010 [P] Implement SQLAlchemy read-only database configuration in `backend/app/database.py` covering FR-005.
