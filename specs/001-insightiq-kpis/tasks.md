@@ -41,7 +41,7 @@
 **Independent Test**: Submit the March question through `backend/tests/test_investigation.py` and verify expected
 February/March values, change and regional contribution against the seeded data.
 
-- [ ] T015 [P] [US1] Write KPI calculation tests for normal, negative and division-by-zero changes in `backend/tests/test_kpi_calculator.py` covering FR-006.
+- [X] T015 [P] [US1] Write KPI calculation tests for normal, negative and division-by-zero changes in `backend/tests/test_kpi_calculator.py` covering FR-006.
 - [ ] T016 [P] [US1] Write SQL guard unit tests for SELECT, write, DDL, procedure and multiple statements in `backend/tests/test_sql_guard.py` covering FR-004.
 - [ ] T017 [P] [US1] Write the March revenue investigation integration test in `backend/tests/test_investigation.py` covering FR-001, FR-007 and FR-008.
 - [ ] T018 [P] [US1] Write `/api/investigate` contract tests in `backend/tests/test_investigation_router.py` covering FR-009 and FR-011.
