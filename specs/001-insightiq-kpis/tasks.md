@@ -83,11 +83,11 @@ and verify deterministic values and breakdown rendering.
 
 **Independent Test**: Inspect a complete March response and verify separate verified and hypothesis fields and labels.
 
-- [ ] T034 [P] [US3] Write structured-output tests for verified observations and hypotheses in `backend/tests/test_llm_schemas.py` covering FR-008.
-- [ ] T035 [P] [US3] Write evidence-grounding tests that reject missing or invented evidence in `backend/tests/test_investigation.py` covering FR-007 and FR-008.
-- [ ] T036 [US3] Implement Pydantic output validation and provider retry-once behavior for `data-model.md` `Investigation Response.executive_summary`, `Investigation Response.verified_observations`, `Investigation Response.hypotheses`, `Investigation Response.supporting_results` and `SQL Validation Result.allowed` in `backend/app/schemas.py` and `backend/app/llm.py` covering FR-003 and FR-008.
-- [ ] T037 [US3] Implement verified/hypothesis labels in `frontend/src/components/EvidencePanel.tsx` covering FR-008.
-- [ ] T038 [P] [US3] Write frontend labels and insufficient-evidence tests in `frontend/tests/EvidencePanel.test.tsx` covering FR-008 and FR-012.
+- [X] T034 [P] [US3] Write structured-output tests for verified observations and hypotheses in `backend/tests/test_llm_schemas.py` covering FR-008.
+- [X] T035 [P] [US3] Write evidence-grounding tests that reject missing or invented evidence in `backend/tests/test_investigation.py` covering FR-007 and FR-008.
+- [X] T036 [US3] Implement Pydantic output validation and provider retry-once behavior for `data-model.md` `Investigation Response.executive_summary`, `Investigation Response.verified_observations`, `Investigation Response.hypotheses`, `Investigation Response.supporting_results` and `SQL Validation Result.allowed` in `backend/app/schemas.py` and `backend/app/llm.py` covering FR-003 and FR-008.
+- [X] T037 [US3] Implement verified/hypothesis labels in `frontend/src/components/EvidencePanel.tsx` covering FR-008.
+- [X] T038 [P] [US3] Write frontend labels and insufficient-evidence tests in `frontend/tests/EvidencePanel.test.tsx` covering FR-008 and FR-012.
 
 **Checkpoint**: Verified and hypothetical content is clear and unsupported findings are blocked.
 

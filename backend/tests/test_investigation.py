@@ -1,4 +1,5 @@
 import pytest
+from app.errors import ApiError
 
 from app.investigation import investigate
 
@@ -29,3 +30,18 @@ async def test_march_revenue_decline_investigation(fake_llm, fake_database) -> N
     assert response.absolute_change == -200
     assert response.percentage_change == -20
     assert any("North" in item for item in response.verified_observations)
+
+
+@pytest.mark.asyncio
+async def test_investigation_rejects_missing_evidence(fake_llm, fake_database) -> None:
+    fake_llm.reply = '{"sql":"SELECT month_start, region, revenue FROM monthly_kpis"}'
+    fake_database.rows = []
+
+    with pytest.raises(ApiError) as exc:
+        await investigate(
+            question="Why did a KPI change?",
+            llm=fake_llm,
+            database=fake_database,
+        )
+
+    assert exc.value.code == "DATA_UNAVAILABLE"
