@@ -19,4 +19,7 @@ class Settings(BaseSettings):
     sql_query_timeout_seconds: int = Field(default=10, gt=0)
     sql_max_result_rows: int = Field(default=500, gt=0)
     log_level: str = "INFO"
-    cors_origins: list[str] = ["http://localhost:5173"]
+    cors_origins: list[str] = [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ]
