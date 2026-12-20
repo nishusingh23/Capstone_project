@@ -9,7 +9,7 @@
 ## Phase 1: Setup (Shared Infrastructure)
 
 - [X] T001 Create the backend package structure and pytest configuration in `backend/pyproject.toml`.
-- [ ] T002 [P] Create the React TypeScript Vite package and Vitest configuration in `frontend/package.json`.
+- [X] T002 [P] Create the React TypeScript Vite package and Vitest configuration in `frontend/package.json`.
 - [ ] T003 [P] Add development environment templates for provider, database, timeout and limit settings in `.env.example`.
 - [ ] T004 [P] Add Docker Compose services for MySQL and application development in `docker-compose.yml`.
 - [ ] T005 [P] Add GitHub Actions CI for backend and frontend gates in `.github/workflows/ci.yml`.
