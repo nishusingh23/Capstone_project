@@ -51,9 +51,9 @@ February/March values, change and regional contribution against the seeded data.
 - [X] T022 [US1] Implement the investigation orchestration workflow for `data-model.md` `Investigation Request.question`, `Investigation Request.session_id`, `Investigation Response.current_value`, `Investigation Response.comparison_value`, `Investigation Response.absolute_change`, `Investigation Response.percentage_change`, `Investigation Response.supporting_results` and `Investigation Response.hypotheses` in `backend/app/investigation.py` covering FR-002, FR-003, FR-005 and FR-007.
 - [X] T023 [US1] Implement thin `/api/investigate` and health routes in `backend/app/routers/investigation.py` covering FR-001 and FR-011.
 - [X] T024 [US1] Implement the system prompt with verified-observation and hypothesis separation in `backend/app/prompts/system.md` covering FR-008.
-- [ ] T025 [P] [US1] Implement the KPI cards and March decline workspace in `frontend/src/components/KpiCards.tsx` and `frontend/src/pages/Workspace.tsx` covering FR-007.
-- [ ] T026 [P] [US1] Implement expandable SQL and supporting evidence views in `frontend/src/components/SqlEvidence.tsx` covering FR-009.
-- [ ] T027 [P] [US1] Write frontend KPI and evidence rendering tests in `frontend/tests/Workspace.test.tsx` covering FR-007 and FR-009.
+- [X] T025 [P] [US1] Implement the KPI cards and March decline workspace in `frontend/src/components/KpiCards.tsx` and `frontend/src/pages/Workspace.tsx` covering FR-007.
+- [X] T026 [P] [US1] Implement expandable SQL and supporting evidence views in `frontend/src/components/SqlEvidence.tsx` covering FR-009.
+- [X] T027 [P] [US1] Write frontend KPI and evidence rendering tests in `frontend/tests/Workspace.test.tsx` covering FR-007 and FR-009.
 
 **Checkpoint**: User Story 1 is independently functional and demonstrates the March revenue decline.
 
