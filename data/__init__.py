@@ -1,0 +1,1 @@
+"""Synthetic InsightIQ data package."""
