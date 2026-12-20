@@ -51,6 +51,81 @@ async def investigate(
             status=404,
         )
 
+    if "operating_cost" in sql.lower():
+        march_cost = sum(
+            float(row["operating_cost"])
+            for row in rows
+            if _month_key(row["month_start"]).startswith("2026-03")
+        )
+        february_cost = sum(
+            float(row["operating_cost"])
+            for row in rows
+            if _month_key(row["month_start"]).startswith("2026-02")
+        )
+        change = calculate_change(current=march_cost, comparison=february_cost)
+        return InvestigationResponse(
+            business_question=question,
+            executive_summary=(
+                f"Operating cost changed by {change.absolute_change:,.0f} "
+                f"({change.percentage_change:.1f}%) from February to March."
+                if change.percentage_change is not None
+                else f"Operating cost changed by {change.absolute_change:,.0f} "
+                "from February to March."
+            ),
+            generated_sql=sql,
+            current_value=change.current_value,
+            comparison_value=change.comparison_value,
+            absolute_change=change.absolute_change,
+            percentage_change=change.percentage_change,
+            verified_observations=[
+                f"March operating cost was {march_cost:,.0f}; "
+                f"February operating cost was {february_cost:,.0f}."
+            ],
+            hypotheses=[
+                "Hypothesis: cost allocation or category mix may explain the change; "
+                "verify category-level costs."
+            ],
+            supporting_results=rows,
+            suggested_follow_up_questions=[
+                "Which category contributed most to operating cost?",
+                "Did operating costs increase while revenue declined?",
+            ],
+        )
+
+    if "product_category" in sql.lower():
+        category_margins = []
+        for row in rows:
+            revenue = float(row["revenue"])
+            profit = float(row["profit"])
+            margin = (profit / revenue * 100) if revenue else None
+            if margin is not None:
+                category_margins.append((str(row["product_category"]), margin))
+        category_margins.sort(key=lambda item: item[1], reverse=True)
+        highest_category, highest_margin = category_margins[0]
+        return InvestigationResponse(
+            business_question=question,
+            executive_summary=(
+                f"{highest_category} had the highest profit margin at {highest_margin:.1f}%."
+            ),
+            generated_sql=sql,
+            current_value=highest_margin,
+            comparison_value=None,
+            absolute_change=None,
+            percentage_change=None,
+            verified_observations=[
+                f"{category} had a {margin:.1f}% profit margin."
+                for category, margin in category_margins
+            ],
+            hypotheses=[
+                "Hypothesis: product mix or pricing may explain the category margin difference."
+            ],
+            supporting_results=rows,
+            suggested_follow_up_questions=[
+                "How did revenue and profit vary by category in March?",
+                "Which category generated the most profit?",
+            ],
+        )
+
     march_values = [
         float(row["revenue"])
         for row in rows
@@ -98,7 +173,7 @@ async def investigate(
         business_question=question,
         executive_summary=(
             f"Revenue changed by {change.absolute_change:,.0f} "
-            f"({change.percentage_change:.1f}% if available) from February to March."
+            f"({change.percentage_change:.1f}%) from February to March."
             if change.percentage_change is not None
             else f"Revenue changed by {change.absolute_change:,.0f} from February to March."
         ),
