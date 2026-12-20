@@ -20,3 +20,9 @@ def calculate_change(current: float, comparison: float) -> KpiChange:
         absolute_change=absolute_change,
         percentage_change=percentage_change,
     )
+
+
+def calculate_profit_margin(profit: float, revenue: float) -> float | None:
+    if revenue == 0:
+        return None
+    return round((profit / revenue) * 100, 4)

@@ -66,12 +66,12 @@ February/March values, change and regional contribution against the seeded data.
 **Independent Test**: Run supported revenue, profit, cost, margin and orders questions against the seeded dataset
 and verify deterministic values and breakdown rendering.
 
-- [ ] T028 [P] [US2] Write comparison tests for profit margin and operating cost in `backend/tests/test_kpi_calculator.py` covering FR-006.
-- [ ] T029 [P] [US2] Write regional and category breakdown tests in `backend/tests/test_investigation.py` covering FR-010.
-- [ ] T030 [US2] Implement metadata-aware intent and KPI identification in `backend/app/investigation.py` covering FR-002.
-- [ ] T031 [US2] Implement regional, product and monthly result formatting for `data-model.md` `Monthly KPI Record.region`, `Monthly KPI Record.product_category`, `Monthly KPI Record.sales_channel` and `Investigation Response.supporting_results` in `backend/app/schemas.py` covering FR-010.
-- [ ] T032 [P] [US2] Implement trend and breakdown charts in `frontend/src/components/TrendChart.tsx` and `frontend/src/components/BreakdownTable.tsx` covering FR-010.
-- [ ] T033 [P] [US2] Write chart and table rendering tests in `frontend/tests/Breakdown.test.tsx` covering FR-010.
+- [X] T028 [P] [US2] Write comparison tests for profit margin and operating cost in `backend/tests/test_kpi_calculator.py` covering FR-006.
+- [X] T029 [P] [US2] Write regional and category breakdown tests in `backend/tests/test_investigation.py` covering FR-010.
+- [X] T030 [US2] Implement metadata-aware intent and KPI identification in `backend/app/investigation.py` covering FR-002.
+- [X] T031 [US2] Implement regional, product and monthly result formatting for `data-model.md` `Monthly KPI Record.region`, `Monthly KPI Record.product_category`, `Monthly KPI Record.sales_channel` and `Investigation Response.supporting_results` in `backend/app/schemas.py` covering FR-010.
+- [X] T032 [P] [US2] Implement trend and breakdown charts in `frontend/src/components/TrendChart.tsx` and `frontend/src/components/BreakdownTable.tsx` covering FR-010.
+- [X] T033 [P] [US2] Write chart and table rendering tests in `frontend/tests/Breakdown.test.tsx` covering FR-010.
 
 **Checkpoint**: User Story 2 works independently for supported KPI comparisons and breakdowns.
 
