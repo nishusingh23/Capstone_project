@@ -1,6 +1,6 @@
 import pytest
-from app.errors import ApiError
 
+from app.errors import ApiError
 from app.investigation import investigate
 
 

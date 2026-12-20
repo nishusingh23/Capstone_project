@@ -99,14 +99,14 @@ and verify deterministic values and breakdown rendering.
 
 **Independent Test**: Run offline provider, database and SQL rejection cases and verify distinct error messages.
 
-- [ ] T039 [P] [US4] Write unsupported-question and missing-data tests in `backend/tests/test_investigation.py` covering FR-012.
-- [ ] T040 [P] [US4] Write provider no-key, outage and rate-limit tests in `backend/tests/test_llm.py` covering FR-011.
-- [ ] T041 [P] [US4] Write database timeout and unknown-table tests in `backend/tests/test_database.py` covering FR-004 and FR-005.
-- [ ] T042 [US4] Implement unsupported-question and insufficient-data responses in `backend/app/investigation.py` covering FR-012.
-- [ ] T043 [US4] Implement provider-specific error mapping in `backend/app/providers/github_models.py` covering FR-011.
-- [ ] T044 [US4] Implement database timeout, size limit and error mapping in `backend/app/database.py` covering FR-005.
-- [ ] T045 [P] [US4] Implement loading, empty and error states in `frontend/src/components/StatusStates.tsx` covering FR-011.
-- [ ] T046 [P] [US4] Write frontend status-state tests in `frontend/tests/StatusStates.test.tsx` covering FR-011.
+- [X] T039 [P] [US4] Write unsupported-question and missing-data tests in `backend/tests/test_investigation.py` covering FR-012.
+- [X] T040 [P] [US4] Write provider no-key, outage and rate-limit tests in `backend/tests/test_llm.py` covering FR-011.
+- [X] T041 [P] [US4] Write database timeout and unknown-table tests in `backend/tests/test_database.py` covering FR-004 and FR-005.
+- [X] T042 [US4] Implement unsupported-question and insufficient-data responses in `backend/app/investigation.py` covering FR-012.
+- [X] T043 [US4] Implement provider-specific error mapping in `backend/app/providers/github_models.py` covering FR-011.
+- [X] T044 [US4] Implement database timeout, size limit and error mapping in `backend/app/database.py` covering FR-005.
+- [X] T045 [P] [US4] Implement loading, empty and error states in `frontend/src/components/StatusStates.tsx` covering FR-011.
+- [X] T046 [P] [US4] Write frontend status-state tests in `frontend/tests/StatusStates.test.tsx` covering FR-011.
 
 **Checkpoint**: The application fails safely and keeps user intent visible across provider and database errors.
 
@@ -120,8 +120,8 @@ and verify deterministic values and breakdown rendering.
 
 - [ ] T047 [P] [US5] Write follow-up approval enforcement tests in `backend/tests/test_follow_up.py` covering FR-013.
 - [ ] T048 [US5] Implement follow-up proposal and approval state for `data-model.md` `Investigation Request.requested_follow_up` and `Investigation Response.suggested_follow_up_questions` in `backend/app/investigation.py` covering FR-013.
-- [ ] T049 [P] [US5] Implement follow-up approval controls in `frontend/src/components/FollowUpApproval.tsx` covering FR-013.
-- [ ] T050 [P] [US5] Write follow-up UI approval tests in `frontend/tests/FollowUpApproval.test.tsx` covering FR-013.
+- [X] T049 [P] [US5] Implement follow-up approval controls in `frontend/src/components/FollowUpApproval.tsx` covering FR-013.
+- [X] T050 [P] [US5] Write follow-up UI approval tests in `frontend/tests/FollowUpApproval.test.tsx` covering FR-013.
 
 **Checkpoint**: Follow-up investigation is optional, validated and human-approved.
 
@@ -129,15 +129,15 @@ and verify deterministic values and breakdown rendering.
 
 ## Phase 8: Operational Guardrails and Deliverables
 
-- [ ] T051 [P] Implement secret guard PreToolUse hook and unit tests in `.github/hooks/scripts/secret_guard.py` and `.github/hooks/tests/test_secret_guard.py` covering FR-014.
-- [ ] T052 [P] Implement destructive-command bouncer and unit tests in `.github/hooks/scripts/bouncer.py` and `.github/hooks/tests/test_bouncer.py` covering FR-004.
-- [ ] T053 [P] Implement tests-on-stop hook and unit tests in `.github/hooks/scripts/tests_on_stop.py` and `.github/hooks/tests/test_tests_on_stop.py` covering FR-011.
-- [ ] T054 [P] Implement read-only SQL guard hook and unit tests in `.github/hooks/scripts/sql_guard.py` and `.github/hooks/tests/test_sql_guard_hook.py` covering FR-004.
-- [ ] T055 [P] Configure all four active hook JSON files in `.github/hooks/01-secret-guard.json` through `.github/hooks/04-read-only-sql.json`.
-- [ ] T056 Configure insightiq-mysql-readonly MCP Toolbox in `.vscode/mcp.json` covering FR-005.
-- [ ] T057 Create the KPI investigation repository Skill in `.github/skills/kpi-investigation/SKILL.md` covering FR-002 through FR-013.
-- [ ] T058 [P] Add Copilot instructions and reusable prompts in `.github/copilot-instructions.md` and `.github/prompts/` covering FR-014.
-- [ ] T059 [P] Enable custom agent hooks and MCP-friendly settings in `.vscode/settings.json` covering FR-004.
+- [X] T051 [P] Implement secret guard PreToolUse hook and unit tests in `.github/hooks/scripts/secret_guard.py` and `.github/hooks/tests/test_secret_guard.py` covering FR-014.
+- [X] T052 [P] Implement destructive-command bouncer and unit tests in `.github/hooks/scripts/bouncer.py` and `.github/hooks/tests/test_bouncer.py` covering FR-004.
+- [X] T053 [P] Implement tests-on-stop hook and unit tests in `.github/hooks/scripts/tests_on_stop.py` and `.github/hooks/tests/test_tests_on_stop.py` covering FR-011.
+- [X] T054 [P] Implement read-only SQL guard hook and unit tests in `.github/hooks/scripts/sql_guard.py` and `.github/hooks/tests/test_sql_guard_hook.py` covering FR-004.
+- [X] T055 [P] Configure all four active hook JSON files in `.github/hooks/01-secret-guard.json` through `.github/hooks/04-read-only-sql.json`.
+- [X] T056 Configure insightiq-mysql-readonly MCP Toolbox in `.vscode/mcp.json` covering FR-005.
+- [X] T057 Create the KPI investigation repository Skill in `.github/skills/kpi-investigation/SKILL.md` covering FR-002 through FR-013.
+- [X] T058 [P] Add Copilot instructions and reusable prompts in `.github/copilot-instructions.md` and `.github/prompts/` covering FR-014.
+- [X] T059 [P] Enable custom agent hooks and MCP-friendly settings in `.vscode/settings.json` covering FR-004.
 - [ ] T060 Create genuine MCP usage evidence in `evidence/mcp-proof.md` covering FR-005.
 - [ ] T061 Create Skill invocation evidence in `evidence/skill-used.md` covering FR-002 through FR-013.
 - [ ] T062 Create hook firing evidence in `evidence/hooks-firing.md` covering FR-004 and FR-014.
@@ -149,12 +149,12 @@ and verify deterministic values and breakdown rendering.
 ## Phase 9: Polish and Cross-Cutting Concerns
 
 - [ ] T063 [P] Add sidebar sample questions and recent sessions in `frontend/src/components/Sidebar.tsx` covering FR-001.
-- [ ] T064 [P] Add accessible loading and empty states across `frontend/src/` covering FR-011.
+- [X] T064 [P] Add accessible loading and empty states across `frontend/src/` covering FR-011.
 - [ ] T065 [P] Add backend request logging and redaction tests in `backend/tests/test_logging.py` covering FR-014.
-- [ ] T066 [P] Add Docker Compose readiness and health checks in `docker-compose.yml` covering FR-011.
-- [ ] T067 [P] Add architecture diagram and setup documentation in `docs/architecture.md` and `README.md` covering FR-001.
-- [ ] T068 [P] Add a three-minute demonstration script and submission checklist in `docs/demo-script.md` and `docs/submission-checklist.md`.
-- [ ] T069 Run the complete offline backend, frontend and lint gates and fix only failures revealed by tests.
+- [X] T066 [P] Add Docker Compose readiness and health checks in `docker-compose.yml` covering FR-011.
+- [X] T067 [P] Add architecture diagram and setup documentation in `docs/architecture.md` and `README.md` covering FR-001.
+- [X] T068 [P] Add a three-minute demonstration script and submission checklist in `docs/demo-script.md` and `docs/submission-checklist.md`.
+- [X] T069 Run the complete offline backend, frontend and lint gates and fix only failures revealed by tests.
 - [ ] T070 Validate the quickstart walkthrough and record result in `evidence/quickstart-validation.md`.
 
 ---

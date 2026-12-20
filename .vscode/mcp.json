@@ -1,0 +1,24 @@
+{
+  "inputs": [
+    {
+      "id": "mysql-password",
+      "type": "promptString",
+      "description": "InsightIQ MySQL read-only password",
+      "password": true
+    }
+  ],
+  "servers": {
+    "insightiq-mysql-readonly": {
+      "type": "stdio",
+      "command": "/absolute/path/to/toolbox",
+      "args": ["--prebuilt", "mysql", "--stdio"],
+      "env": {
+        "MYSQL_HOST": "127.0.0.1",
+        "MYSQL_PORT": "3306",
+        "MYSQL_DATABASE": "insightiq",
+        "MYSQL_USER": "insightiq_ro",
+        "MYSQL_PASSWORD": "${input:mysql-password}"
+      }
+    }
+  }
+}
