@@ -25,9 +25,9 @@
 - [ ] T008 [P] Implement structured error codes and request-ID middleware in `backend/app/errors.py` and `backend/app/logging.py` covering FR-011.
 - [ ] T009 [P] Implement the `LLMClient` protocol and GitHub Models provider in `backend/app/llm.py` and `backend/app/providers/github_models.py` covering FR-002 and FR-003.
 - [ ] T010 [P] Implement SQLAlchemy read-only database configuration in `backend/app/database.py` covering FR-005.
-- [ ] T011 [P] Implement approved metadata, tables and KPI definitions in `backend/app/metadata.py` covering FR-002.
-- [ ] T012 Implement schema and SQL validation result models in `backend/app/schemas.py` covering FR-003 and FR-004.
-- [ ] T013 Implement deterministic KPI calculation in `backend/app/kpi_calculator.py` covering FR-006.
+- [ ] T011 [P] Implement approved metadata and canonical `data-model.md` `KPI Definition.name`, `KPI Definition.display_name`, `KPI Definition.unit`, `KPI Definition.aggregation_rule`, `KPI Definition.business_meaning` and `KPI Definition.formula` fields in `backend/app/metadata.py` covering FR-002.
+- [ ] T012 Implement schema and SQL validation result models for `data-model.md` `SQL Validation Result.allowed`, `SQL Validation Result.reason`, `SQL Validation Result.statement_count`, `SQL Validation Result.statement_type`, `SQL Validation Result.tables` and `SQL Validation Result.columns` in `backend/app/schemas.py` covering FR-003 and FR-004.
+- [ ] T013 Implement deterministic KPI calculation for `data-model.md` `KPI Definition.formula` and `Investigation Response.percentage_change` in `backend/app/kpi_calculator.py` covering FR-006.
 - [ ] T014 Create FastAPI application, health route and API error wiring in `backend/app/main.py` covering FR-011.
 
 **Checkpoint**: Foundation ready; story phases may proceed independently.
@@ -45,10 +45,10 @@ February/March values, change and regional contribution against the seeded data.
 - [ ] T016 [P] [US1] Write SQL guard unit tests for SELECT, write, DDL, procedure and multiple statements in `backend/tests/test_sql_guard.py` covering FR-004.
 - [ ] T017 [P] [US1] Write the March revenue investigation integration test in `backend/tests/test_investigation.py` covering FR-001, FR-007 and FR-008.
 - [ ] T018 [P] [US1] Write `/api/investigate` contract tests in `backend/tests/test_investigation_router.py` covering FR-009 and FR-011.
-- [ ] T019 [US1] Implement SQLGlot parsing and independent table/column allowlists in `backend/app/sql_guard.py` covering FR-004.
-- [ ] T020 [US1] Implement the synthetic dataset generator and 24+ month data dictionary in `data/generate_synthetic_kpis.py` and `data/data_dictionary.md` covering FR-006.
-- [ ] T021 [US1] Implement MySQL schema and initialization SQL in `database/schema.sql` covering FR-005.
-- [ ] T022 [US1] Implement the investigation orchestration workflow in `backend/app/investigation.py` covering FR-002, FR-003, FR-005 and FR-007.
+- [ ] T019 [US1] Implement SQLGlot parsing and independent table/column allowlists for `data-model.md` `SQL Validation Result.allowed`, `SQL Validation Result.statement_count`, `SQL Validation Result.statement_type`, `SQL Validation Result.tables` and `SQL Validation Result.columns` in `backend/app/sql_guard.py` covering FR-004.
+- [ ] T020 [US1] Implement the synthetic dataset generator and 24+ month data dictionary for `data-model.md` `Monthly KPI Record.month_start`, `Monthly KPI Record.region`, `Monthly KPI Record.product_category`, `Monthly KPI Record.sales_channel`, `Monthly KPI Record.revenue`, `Monthly KPI Record.operating_cost`, `Monthly KPI Record.total_orders`, `Monthly KPI Record.customer_count`, `Monthly KPI Record.units_sold`, `Monthly KPI Record.profit`, `Synthetic Scenario.name`, `Synthetic Scenario.months`, `Synthetic Scenario.dimensions`, `Synthetic Scenario.expected_values` and `Synthetic Scenario.test_coverage` in `data/generate_synthetic_kpis.py` and `data/data_dictionary.md` covering FR-006.
+- [ ] T021 [US1] Implement MySQL schema and initialization SQL for `data-model.md` `Monthly KPI Record.month_start` through `Monthly KPI Record.profit` in `database/schema.sql` covering FR-005.
+- [ ] T022 [US1] Implement the investigation orchestration workflow for `data-model.md` `Investigation Request.question`, `Investigation Request.session_id`, `Investigation Response.current_value`, `Investigation Response.comparison_value`, `Investigation Response.absolute_change`, `Investigation Response.percentage_change`, `Investigation Response.supporting_results` and `Investigation Response.hypotheses` in `backend/app/investigation.py` covering FR-002, FR-003, FR-005 and FR-007.
 - [ ] T023 [US1] Implement thin `/api/investigate` and health routes in `backend/app/routers/investigation.py` covering FR-001 and FR-011.
 - [ ] T024 [US1] Implement the system prompt with verified-observation and hypothesis separation in `backend/app/prompts/system.md` covering FR-008.
 - [ ] T025 [P] [US1] Implement the KPI cards and March decline workspace in `frontend/src/components/KpiCards.tsx` and `frontend/src/pages/Workspace.tsx` covering FR-007.
@@ -69,7 +69,7 @@ and verify deterministic values and breakdown rendering.
 - [ ] T028 [P] [US2] Write comparison tests for profit margin and operating cost in `backend/tests/test_kpi_calculator.py` covering FR-006.
 - [ ] T029 [P] [US2] Write regional and category breakdown tests in `backend/tests/test_investigation.py` covering FR-010.
 - [ ] T030 [US2] Implement metadata-aware intent and KPI identification in `backend/app/investigation.py` covering FR-002.
-- [ ] T031 [US2] Implement regional, product and monthly result formatting in `backend/app/schemas.py` covering FR-010.
+- [ ] T031 [US2] Implement regional, product and monthly result formatting for `data-model.md` `Monthly KPI Record.region`, `Monthly KPI Record.product_category`, `Monthly KPI Record.sales_channel` and `Investigation Response.supporting_results` in `backend/app/schemas.py` covering FR-010.
 - [ ] T032 [P] [US2] Implement trend and breakdown charts in `frontend/src/components/TrendChart.tsx` and `frontend/src/components/BreakdownTable.tsx` covering FR-010.
 - [ ] T033 [P] [US2] Write chart and table rendering tests in `frontend/tests/Breakdown.test.tsx` covering FR-010.
 
@@ -85,7 +85,7 @@ and verify deterministic values and breakdown rendering.
 
 - [ ] T034 [P] [US3] Write structured-output tests for verified observations and hypotheses in `backend/tests/test_llm_schemas.py` covering FR-008.
 - [ ] T035 [P] [US3] Write evidence-grounding tests that reject missing or invented evidence in `backend/tests/test_investigation.py` covering FR-007 and FR-008.
-- [ ] T036 [US3] Implement Pydantic output validation and provider retry-once behavior in `backend/app/schemas.py` and `backend/app/llm.py` covering FR-003 and FR-008.
+- [ ] T036 [US3] Implement Pydantic output validation and provider retry-once behavior for `data-model.md` `Investigation Response.executive_summary`, `Investigation Response.verified_observations`, `Investigation Response.hypotheses`, `Investigation Response.supporting_results` and `SQL Validation Result.allowed` in `backend/app/schemas.py` and `backend/app/llm.py` covering FR-003 and FR-008.
 - [ ] T037 [US3] Implement verified/hypothesis labels in `frontend/src/components/EvidencePanel.tsx` covering FR-008.
 - [ ] T038 [P] [US3] Write frontend labels and insufficient-evidence tests in `frontend/tests/EvidencePanel.test.tsx` covering FR-008 and FR-012.
 
@@ -119,7 +119,7 @@ and verify deterministic values and breakdown rendering.
 **Independent Test**: Verify zero execution before approval and exactly one approved, validated execution.
 
 - [ ] T047 [P] [US5] Write follow-up approval enforcement tests in `backend/tests/test_follow_up.py` covering FR-013.
-- [ ] T048 [US5] Implement follow-up proposal and approval state in `backend/app/investigation.py` covering FR-013.
+- [ ] T048 [US5] Implement follow-up proposal and approval state for `data-model.md` `Investigation Request.requested_follow_up` and `Investigation Response.suggested_follow_up_questions` in `backend/app/investigation.py` covering FR-013.
 - [ ] T049 [P] [US5] Implement follow-up approval controls in `frontend/src/components/FollowUpApproval.tsx` covering FR-013.
 - [ ] T050 [P] [US5] Write follow-up UI approval tests in `frontend/tests/FollowUpApproval.test.tsx` covering FR-013.
 
