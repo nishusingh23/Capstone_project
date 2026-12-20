@@ -11,6 +11,7 @@ dependencies = [
   "pymysql>=1.2.4",
   "sqlalchemy>=2.0",
   "sqlglot>=26",
+  "uvicorn>=0.58.0",
 ]
 
 [project.optional-dependencies]
