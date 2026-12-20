@@ -23,7 +23,7 @@
 - [X] T006 Write fake LLM, database and response fixtures in `backend/tests/conftest.py` covering FR-016.
 - [X] T007 Implement validated settings and provider-free startup behavior in `backend/app/config.py` covering FR-014 and FR-015.
 - [X] T008 [P] Implement structured error codes and request-ID middleware in `backend/app/errors.py` and `backend/app/logging.py` covering FR-011.
-- [ ] T009 [P] Implement the `LLMClient` protocol and GitHub Models provider in `backend/app/llm.py` and `backend/app/providers/github_models.py` covering FR-002 and FR-003.
+- [X] T009 [P] Implement the `LLMClient` protocol and GitHub Models provider in `backend/app/llm.py` and `backend/app/providers/github_models.py` covering FR-002 and FR-003.
 - [ ] T010 [P] Implement SQLAlchemy read-only database configuration in `backend/app/database.py` covering FR-005.
 - [ ] T011 [P] Implement approved metadata and canonical `data-model.md` `KPI Definition.name`, `KPI Definition.display_name`, `KPI Definition.unit`, `KPI Definition.aggregation_rule`, `KPI Definition.business_meaning` and `KPI Definition.formula` fields in `backend/app/metadata.py` covering FR-002.
 - [ ] T012 Implement schema and SQL validation result models for `data-model.md` `SQL Validation Result.allowed`, `SQL Validation Result.reason`, `SQL Validation Result.statement_count`, `SQL Validation Result.statement_type`, `SQL Validation Result.tables` and `SQL Validation Result.columns` in `backend/app/schemas.py` covering FR-003 and FR-004.
