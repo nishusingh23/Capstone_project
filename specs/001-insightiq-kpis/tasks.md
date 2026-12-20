@@ -27,7 +27,7 @@
 - [X] T010 [P] Implement SQLAlchemy read-only database configuration in `backend/app/database.py` covering FR-005.
 - [X] T011 [P] Implement approved metadata and canonical `data-model.md` `KPI Definition.name`, `KPI Definition.display_name`, `KPI Definition.unit`, `KPI Definition.aggregation_rule`, `KPI Definition.business_meaning` and `KPI Definition.formula` fields in `backend/app/metadata.py` covering FR-002.
 - [X] T012 Implement schema and SQL validation result models for `data-model.md` `SQL Validation Result.allowed`, `SQL Validation Result.reason`, `SQL Validation Result.statement_count`, `SQL Validation Result.statement_type`, `SQL Validation Result.tables` and `SQL Validation Result.columns` in `backend/app/schemas.py` covering FR-003 and FR-004.
-- [ ] T013 Implement deterministic KPI calculation for `data-model.md` `KPI Definition.formula` and `Investigation Response.percentage_change` in `backend/app/kpi_calculator.py` covering FR-006.
+- [X] T013 Implement deterministic KPI calculation for `data-model.md` `KPI Definition.formula` and `Investigation Response.percentage_change` in `backend/app/kpi_calculator.py` covering FR-006.
 - [ ] T014 Create FastAPI application, health route and API error wiring in `backend/app/main.py` covering FR-011.
 
 **Checkpoint**: Foundation ready; story phases may proceed independently.
