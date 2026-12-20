@@ -17,7 +17,10 @@ class GitHubModelsClient:
         payload = {
             "model": self.model,
             "messages": [
-                {"role": "system", "content": "Use only supplied context. Never invent KPI numbers."},
+                {
+                    "role": "system",
+                    "content": "Use only supplied context. Never invent KPI numbers.",
+                },
                 {"role": "user", "content": f"Context:\n{context}\n\nQuestion:\n{user_text}"},
             ],
             "max_tokens": self.max_tokens,

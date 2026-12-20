@@ -76,8 +76,7 @@ async def investigate(
             regional[region]["2026-03"] += float(row["revenue"])
 
     observations = [
-        f"{region} changed by {values['2026-03'] - values['2026-02']:,.0f} "
-        f"from February to March."
+        f"{region} changed by {values['2026-03'] - values['2026-02']:,.0f} from February to March."
         for region, values in sorted(
             regional.items(),
             key=lambda item: item[1]["2026-03"] - item[1]["2026-02"],
@@ -113,7 +112,10 @@ async def investigate(
             *observations,
         ],
         hypotheses=(
-            [f"Hypothesis: {leading} may have contributed most to the March decline; investigate category and channel mix."]
+            [
+                f"Hypothesis: {leading} may have contributed most to the March decline; "
+                "investigate category and channel mix."
+            ]
             if leading
             else ["Hypothesis: the regional contribution is unclear from the available rows."]
         ),

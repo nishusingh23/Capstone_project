@@ -3,8 +3,7 @@ from app.sql_guard import validate_sql
 
 def test_allow_approved_select() -> None:
     result = validate_sql(
-        "SELECT month_start, revenue FROM monthly_kpis "
-        "WHERE month_start >= '2026-02-01'",
+        "SELECT month_start, revenue FROM monthly_kpis WHERE month_start >= '2026-02-01'",
     )
 
     assert result.allowed is True

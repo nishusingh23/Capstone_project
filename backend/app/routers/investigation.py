@@ -6,7 +6,6 @@ from app.investigation import investigate
 from app.llm import get_llm_client
 from app.schemas import InvestigationRequest, InvestigationResponse
 
-
 router = APIRouter(prefix="/api", tags=["investigation"])
 
 

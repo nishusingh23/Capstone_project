@@ -52,13 +52,7 @@ def validate_sql(sql: str) -> SQLValidationResult:
             columns=[],
         )
 
-    columns = sorted(
-        {
-            column.name
-            for column in statement.find_all(exp.Column)
-            if column.name
-        }
-    )
+    columns = sorted({column.name for column in statement.find_all(exp.Column) if column.name})
     approved_columns = set().union(*(APPROVED_COLUMNS.values()))
     unknown_columns = [column for column in columns if column not in approved_columns]
     if unknown_columns:

@@ -12,11 +12,13 @@ def test_synthetic_data_plants_march_revenue_decline() -> None:
     assert march < february
 
     north_march = sum(
-        row["revenue"] for row in rows
+        row["revenue"]
+        for row in rows
         if row["month_start"] == "2026-03-01" and row["region"] == "North"
     )
     north_february = sum(
-        row["revenue"] for row in rows
+        row["revenue"]
+        for row in rows
         if row["month_start"] == "2026-02-01" and row["region"] == "North"
     )
     assert north_march < north_february

@@ -1,6 +1,6 @@
 import pytest
 
-from app.llm import LLMClient, NotConfiguredClient
+from app.llm import NotConfiguredClient
 
 
 @pytest.mark.asyncio
