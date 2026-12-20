@@ -5,6 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from .config import Settings
 from .errors import ApiError, error_envelope
 from .logging import RequestIdMiddleware, configure_logging
+from .routers.investigation import router as investigation_router
 
 
 def create_app() -> FastAPI:
@@ -20,6 +21,7 @@ def create_app() -> FastAPI:
         allow_headers=["Content-Type", "X-Request-ID"],
     )
     app.add_middleware(RequestIdMiddleware)
+    app.include_router(investigation_router)
 
     @app.exception_handler(ApiError)
     async def api_error_handler(request: Request, error: ApiError) -> JSONResponse:
