@@ -27,7 +27,8 @@ class SyntheticLLMClient:
                 "SELECT month_start, region, SUM(revenue) AS revenue "
                 "FROM monthly_kpis "
                 "WHERE month_start IN ('2026-02-01', '2026-03-01') "
-                "GROUP BY month_start, region"
+                "GROUP BY month_start, region "
+                "ORDER BY month_start, region"
             )
             return json.dumps({"sql": sql})
 
@@ -36,7 +37,8 @@ class SyntheticLLMClient:
                 "SELECT month_start, region, SUM(revenue) AS revenue "
                 "FROM monthly_kpis "
                 "WHERE month_start IN ('2026-02-01', '2026-03-01') "
-                "GROUP BY month_start, region"
+                "GROUP BY month_start, region "
+                "ORDER BY month_start, region"
             )
             return json.dumps({"sql": sql})
 

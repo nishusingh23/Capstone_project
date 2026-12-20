@@ -22,3 +22,6 @@ async def test_synthetic_llm_generates_approved_march_revenue_sql() -> None:
     assert "monthly_kpis" in reply
     assert "2026-02-01" in reply
     assert "2026-03-01" in reply
+    assert "SUM(revenue)" in reply
+    assert "GROUP BY month_start, region" in reply
+    assert "ORDER BY month_start, region" in reply

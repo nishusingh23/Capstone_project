@@ -4,13 +4,13 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=(".env", "../.env"),
         env_file_encoding="utf-8",
         extra="ignore",
     )
 
     github_models_api_key: str | None = None
-    model: str = "github-models-default"
+    model: str = "openai/gpt-4o-mini"
     database_url: str = "mysql+pymysql://insightiq_ro:change-me@localhost:3306/insightiq"
     database_readonly_user: str = "insightiq_ro"
     database_readonly_password: str | None = None

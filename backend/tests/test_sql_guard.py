@@ -9,6 +9,18 @@ def test_allow_approved_select() -> None:
     assert result.allowed is True
 
 
+def test_allow_march_revenue_regional_query() -> None:
+    result = validate_sql(
+        "SELECT month_start, region, SUM(revenue) AS revenue "
+        "FROM monthly_kpis "
+        "WHERE month_start IN ('2026-02-01', '2026-03-01') "
+        "GROUP BY month_start, region "
+        "ORDER BY month_start, region",
+    )
+
+    assert result.allowed is True
+
+
 def test_reject_write_multiple_ddl_and_unknown_table() -> None:
     for sql in (
         "UPDATE monthly_kpis SET revenue = 1",

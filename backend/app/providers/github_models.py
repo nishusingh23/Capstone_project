@@ -19,7 +19,15 @@ class GitHubModelsClient:
             "messages": [
                 {
                     "role": "system",
-                    "content": "Use only supplied context. Never invent KPI numbers.",
+                    "content": (
+                        "Return JSON with exactly one key named sql. "
+                        "Generate one MySQL 8 SELECT only. "
+                        "Use only approved table monthly_kpis and approved columns "
+                        "month_start, region, product_category, sales_channel, revenue, "
+                        "operating_cost, total_orders, customer_count, units_sold, profit. "
+                        "Do not use CTEs, procedures, writes, DDL or multiple statements. "
+                        "Never invent values or table/column names."
+                    ),
                 },
                 {"role": "user", "content": f"Context:\n{context}\n\nQuestion:\n{user_text}"},
             ],
