@@ -1,0 +1,94 @@
+openapi: 3.1.0
+info:
+  title: InsightIQ Investigation API
+  version: 1.0.0
+paths:
+  /api/health:
+    get:
+      operationId: getHealth
+      responses:
+        "200":
+          description: Service and model configuration status
+  /api/investigate:
+    post:
+      operationId: investigate
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InvestigationRequest"
+      responses:
+        "200":
+          description: Evidence-backed investigation response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InvestigationResponse"
+        "422":
+          description: Validation or unsupported-question failure
+        "429":
+          description: Provider or session rate limit
+        "503":
+          description: Provider, database or configuration failure
+components:
+  schemas:
+    InvestigationRequest:
+      type: object
+      required: [question]
+      properties:
+        question:
+          type: string
+          minLength: 1
+          maxLength: 1000
+        session_id:
+          type: string
+          nullable: true
+        follow_up_approved:
+          type: boolean
+          default: false
+    InvestigationResponse:
+      type: object
+      required:
+        - business_question
+        - executive_summary
+        - generated_sql
+        - verified_observations
+        - hypotheses
+        - supporting_results
+        - suggested_follow_up_questions
+      properties:
+        business_question:
+          type: string
+        executive_summary:
+          type: string
+        generated_sql:
+          type: string
+        current_value:
+          type: number
+          nullable: true
+        comparison_value:
+          type: number
+          nullable: true
+        absolute_change:
+          type: number
+          nullable: true
+        percentage_change:
+          type: number
+          nullable: true
+        verified_observations:
+          type: array
+          items:
+            type: string
+        hypotheses:
+          type: array
+          items:
+            type: string
+        supporting_results:
+          type: array
+          items:
+            type: object
+        suggested_follow_up_questions:
+          type: array
+          items:
+            type: string
